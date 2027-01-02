@@ -197,6 +197,7 @@ func (this *MQTTClient) Run(ctx context.Context, pubEndpoint, _ string) error {
 func (this *MQTTClient) connectAndRun(ctx context.Context) {
 	cctx, cancel := context.WithCancel(ctx)
 	backoff := backoff.NewExponentialBackOff()
+	backoff.MaxElapsedTime = 0 // never stop, the default is 15 minutes
 
 	for {
 		if err := this.connect(ctx, cancel); err == nil {
